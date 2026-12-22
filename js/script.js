@@ -71,6 +71,80 @@ document.querySelectorAll('[data-cabin-carousel]').forEach((carousel) => {
   next?.addEventListener('click', () => showSlide(activeIndex + 1));
 });
 
+document.querySelectorAll('[data-photo-track]').forEach((track) => {
+  const gallery = track.closest('.video-gallery');
+  const previous = gallery?.querySelector('[data-photo-prev]');
+  const next = gallery?.querySelector('[data-photo-next]');
+  if (!previous || !next) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let autoplayTimer;
+  const getCardStep = () => {
+    const firstCard = track.querySelector('.video-gallery-card');
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    return firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+  const updateControls = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    previous.disabled = maxScroll <= 2;
+    next.disabled = maxScroll <= 2;
+  };
+  const moveRight = () => {
+    const cardStep = getCardStep();
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 2) return;
+
+    if (track.scrollLeft > 2 && track.scrollLeft + cardStep >= maxScroll - 2) {
+      const firstCard = track.querySelector('.video-gallery-card');
+      if (firstCard) {
+        track.append(firstCard);
+        track.scrollLeft = Math.max(0, track.scrollLeft - cardStep);
+      }
+    }
+    track.scrollBy({ left: cardStep, behavior: 'smooth' });
+  };
+  const moveLeft = () => {
+    const cardStep = getCardStep();
+    if (track.scrollWidth - track.clientWidth <= 2) return;
+
+    if (track.scrollLeft <= 2) {
+      const lastCard = track.querySelector('.video-gallery-card:last-child');
+      if (lastCard) {
+        track.prepend(lastCard);
+        track.scrollLeft += cardStep;
+      }
+    }
+    track.scrollBy({ left: -cardStep, behavior: 'smooth' });
+  };
+  const stopAutoplay = () => {
+    window.clearInterval(autoplayTimer);
+    autoplayTimer = undefined;
+  };
+  const startAutoplay = () => {
+    stopAutoplay();
+    if (document.hidden || reducedMotion.matches || gallery.matches(':hover') || gallery.contains(document.activeElement)) return;
+    if (track.scrollWidth - track.clientWidth > 2) {
+      autoplayTimer = window.setInterval(moveRight, 4000);
+    }
+  };
+
+  previous.addEventListener('click', moveLeft);
+  next.addEventListener('click', moveRight);
+  track.addEventListener('scroll', updateControls, { passive: true });
+  gallery.addEventListener('mouseenter', stopAutoplay);
+  gallery.addEventListener('mouseleave', startAutoplay);
+  gallery.addEventListener('focusin', stopAutoplay);
+  gallery.addEventListener('focusout', () => window.setTimeout(startAutoplay, 0));
+  document.addEventListener('visibilitychange', () => (document.hidden ? stopAutoplay() : startAutoplay()));
+  reducedMotion.addEventListener?.('change', startAutoplay);
+  window.addEventListener('resize', () => {
+    updateControls();
+    startAutoplay();
+  }, { passive: true });
+  updateControls();
+  startAutoplay();
+});
+
 const cabinInquiryMessage = document.querySelector('[data-booking-form] [name="message"]');
 if (cabinInquiryMessage) {
   document.querySelectorAll('[data-cabin-inquiry]').forEach((link) => {
