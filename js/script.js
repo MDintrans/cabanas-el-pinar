@@ -47,19 +47,28 @@ if ('IntersectionObserver' in window) {
 document.querySelectorAll('[data-cabin-carousel]').forEach((carousel) => {
   const slides = [...carousel.querySelectorAll('[data-cabin-image]')];
   const dots = [...carousel.querySelectorAll('[data-cabin-dot]')];
-  if (slides.length < 2 || dots.length !== slides.length) return;
+  const previous = carousel.querySelector('[data-cabin-prev]');
+  const next = carousel.querySelector('[data-cabin-next]');
+  if (slides.length < 2) return;
+  let activeIndex = slides.findIndex((slide) => slide.classList.contains('active'));
+  if (activeIndex < 0) activeIndex = 0;
 
-  const showSlide = (activeIndex) => {
+  const showSlide = (requestedIndex) => {
+    activeIndex = (requestedIndex + slides.length) % slides.length;
     slides.forEach((slide, index) => {
       const active = index === activeIndex;
       slide.classList.toggle('active', active);
       slide.setAttribute('aria-hidden', String(!active));
-      dots[index].classList.toggle('active', active);
-      dots[index].setAttribute('aria-pressed', String(active));
+      if (dots[index]) {
+        dots[index].classList.toggle('active', active);
+        dots[index].setAttribute('aria-pressed', String(active));
+      }
     });
   };
 
   dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+  previous?.addEventListener('click', () => showSlide(activeIndex - 1));
+  next?.addEventListener('click', () => showSlide(activeIndex + 1));
 });
 
 const cabinInquiryMessage = document.querySelector('[data-booking-form] [name="message"]');
@@ -190,14 +199,14 @@ if (bookingForm) {
     const formatDate = (value) => value
       ? new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`))
       : '';
+    const plan = data.get('plan') ? selectedText('plan') : '';
     const lines = [
       'Hola Cabañas El Pinar, quisiera consultar disponibilidad:',
       '',
       `Nombre: ${data.get('full_name')}`,
       `Teléfono: ${data.get('phone')}`,
       data.get('email') ? `Correo: ${data.get('email')}` : null,
-      selectedText('plan') && selectedText('plan') !== '---------'
-        ? `Plan de interés: ${selectedText('plan')}` : null,
+      plan ? `Plan de interés: ${plan}` : null,
       `Llegada: ${formatDate(data.get('check_in'))}`,
       `Salida: ${formatDate(data.get('check_out'))}`,
       `Huéspedes: ${selectedText('guests')}`,
