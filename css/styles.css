@@ -150,7 +150,8 @@ h3 { font-size: 1.35rem; line-height: 1.25; }
 .plan-price { display: grid; grid-template-columns: auto 1fr; margin: 24px 0 20px; align-items: start; }
 .plan-price > span { margin: 5px 3px 0 0; color: var(--muted); font-family: Georgia, serif; font-size: 1.35rem; }
 .plan-price strong { font-family: Georgia, serif; font-size: clamp(3rem, 4vw, 4rem); font-weight: 500; line-height: .95; letter-spacing: -.055em; }
-.plan-price small { grid-column: 1 / -1; margin-top: 7px; color: var(--muted); font-size: .68rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.plan-price-caption { display: grid; grid-column: 1 / -1; gap: 2px; margin-top: 7px; color: var(--muted); font-size: .68rem; font-weight: 750; letter-spacing: .09em; line-height: 1.45; text-transform: uppercase; }
+.plan-price-caption span { display: block; }
 .plan-capacity { display: flex; gap: 9px; align-items: center; margin: 0; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .plan-capacity svg { width: 21px; height: 21px; fill: none; stroke: var(--green-700); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .plan-features { display: grid; margin: 14px 0 25px; padding: 0; list-style: none; }
@@ -585,11 +586,14 @@ h3 { font-size: 1.35rem; line-height: 1.25; }
 .footer-brand .brand-logo { width: 102px; height: 94px; object-fit: contain; filter: drop-shadow(0 7px 16px rgba(0,0,0,.24)); }
 .footer-brand-block > p { max-width: 330px; margin: 0; color: rgba(255,255,255,.68); font-size: .9rem; line-height: 1.7; }
 .footer-social { display: flex; gap: 10px; margin-top: 17px; flex-wrap: wrap; }
-.footer-social a { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: rgba(255,255,255,.82); transition: background .2s, border-color .2s, color .2s, transform .2s; }
+.footer-social-link { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: rgba(255,255,255,.82); transition: background .2s, border-color .2s, color .2s, transform .2s; }
 .footer-social a:hover { transform: translateY(-2px); border-color: rgba(168,196,159,.68); background: rgba(168,196,159,.1); color: #dfeacc; }
+.footer-social-placeholder { opacity: 1; }
 .footer-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .footer-social .footer-social-dot { fill: currentColor; stroke: none; }
-.footer-social a:last-child svg path { fill: currentColor; stroke: none; }
+.footer-social .footer-facebook-icon path { fill: currentColor; stroke: none; }
+.footer-social .footer-tiktok-icon { width: 20px; height: 20px; }
+.footer-social .footer-tiktok-icon .tiktok-mark { fill: currentColor; stroke: none; }
 .footer-social a:hover, .footer-link-list a:hover { color: var(--white); }
 .footer-column h2 { margin: 5px 0 20px; color: #dfeacc; font-family: inherit; font-size: .7rem; font-weight: 800; letter-spacing: .19em; line-height: 1.2; text-transform: uppercase; }
 .footer-link-list { display: grid; gap: 11px; }
