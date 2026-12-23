@@ -257,6 +257,43 @@ if (planSelect) {
   });
 }
 
+const supportsMobileShare = Boolean(navigator.share) && (
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+);
+const whatsappShareUrl = (link) => `https://wa.me/?text=${encodeURIComponent(`${link.dataset.shareText}\n${link.dataset.shareUrl}`)}`;
+
+const shareImageFiles = new WeakMap();
+document.querySelectorAll('[data-plan-share]').forEach((link) => {
+  shareImageFiles.set(link, fetch(link.dataset.shareImage)
+    .then((response) => response.ok ? response.blob() : null)
+    .catch(() => null));
+
+  link.addEventListener('click', async (event) => {
+    if (!supportsMobileShare) {
+      link.href = whatsappShareUrl(link);
+      return;
+    }
+
+    event.preventDefault();
+    try {
+      const shareData = {
+        title: link.dataset.shareTitle,
+        text: link.dataset.shareText,
+        url: link.dataset.shareUrl,
+      };
+      const imageBlob = await shareImageFiles.get(link);
+      if (imageBlob && typeof File !== 'undefined') {
+        const imageFile = new File([imageBlob], 'tarjeta-plan.png', { type: imageBlob.type || 'image/png' });
+        if (navigator.canShare?.({ files: [imageFile] })) shareData.files = [imageFile];
+      }
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') window.location.href = whatsappShareUrl(link);
+    }
+  });
+});
+
 const bookingForm = document.querySelector('[data-booking-form]');
 if (bookingForm) {
   bookingForm.addEventListener('submit', (event) => {
