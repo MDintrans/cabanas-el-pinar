@@ -261,6 +261,10 @@ const supportsMobileShare = Boolean(navigator.share) && (
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 );
+const supportsFileShare = typeof File !== 'undefined' && Boolean(navigator.canShare?.({
+  files: [new File([new Uint8Array([0])], 'share-test.png', { type: 'image/png' })],
+}));
+const supportsPlanShare = Boolean(navigator.share) && (supportsMobileShare || supportsFileShare);
 const whatsappShareUrl = (link) => `https://wa.me/?text=${encodeURIComponent(`${link.dataset.shareText}\n${link.dataset.shareUrl}`)}`;
 
 const shareImageFiles = new WeakMap();
@@ -270,7 +274,7 @@ document.querySelectorAll('[data-plan-share]').forEach((link) => {
     .catch(() => null));
 
   link.addEventListener('click', async (event) => {
-    if (!supportsMobileShare) {
+    if (!supportsPlanShare) {
       link.href = whatsappShareUrl(link);
       return;
     }
@@ -286,6 +290,10 @@ document.querySelectorAll('[data-plan-share]').forEach((link) => {
       if (imageBlob && typeof File !== 'undefined') {
         const imageFile = new File([imageBlob], 'tarjeta-plan.png', { type: imageBlob.type || 'image/png' });
         if (navigator.canShare?.({ files: [imageFile] })) shareData.files = [imageFile];
+      }
+      if (!supportsMobileShare && !shareData.files) {
+        window.location.href = whatsappShareUrl(link);
+        return;
       }
       await navigator.share(shareData);
     } catch (error) {
