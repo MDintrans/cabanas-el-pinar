@@ -7,6 +7,7 @@ Landing page estática y responsive para Cabañas El Pinar, preparada para publi
 ```text
 cabanas-el-pinar/
 ├─ index.html             Página principal
+├─ politicas/             Páginas de privacidad, reservas y condiciones
 ├─ assets/                Fotografías, video y logo
 ├─ css/
 │  └─ styles.css          Estilos responsive

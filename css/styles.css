@@ -599,7 +599,7 @@ h3 { font-size: 1.35rem; line-height: 1.25; }
 
 .site-footer { position: relative; overflow: hidden; isolation: isolate; padding: 0 0 20px; background: var(--green-950); color: var(--white); }
 .site-footer::before { position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(ellipse 28px 18px at 50% 0, transparent 92%, rgba(223,231,218,.065) 96%, transparent 100%), radial-gradient(ellipse 28px 18px at 50% 0, transparent 92%, rgba(223,231,218,.045) 96%, transparent 100%), radial-gradient(60% 50% at 92% 0, rgba(109,154,98,.13), transparent 75%); background-position: 0 0, 28px 14px, 0 0; background-size: 56px 28px, 56px 28px, auto; content: ""; pointer-events: none; }
-.footer-layout { grid-template-columns: minmax(0, 1.35fr) minmax(120px, .8fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(26px, 4vw, 58px); align-items: start; padding: 54px 0 48px; }
+.footer-layout { grid-template-columns: minmax(230px, 1.25fr) minmax(110px, .72fr) minmax(155px, 1.1fr) minmax(130px, .9fr) minmax(160px, 1.1fr); gap: clamp(26px, 4vw, 48px); align-items: start; padding: 54px 0 48px; }
 .footer-brand-block { max-width: 350px; }
 .footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .footer-brand { margin-bottom: 0; }
@@ -711,4 +711,40 @@ h3 { font-size: 1.35rem; line-height: 1.25; }
   .video-gallery-controls button { width: 40px; height: 40px; }
   .video-gallery-card { flex-basis: 83%; }
   .video-gallery-card img { height: 205px; }
+}
+
+.header-brand-group { display: flex; min-width: 0; align-items: center; gap: 12px; }
+.header-social { flex-wrap: nowrap; gap: 7px; margin: 0; }
+.header-social .footer-social-link { width: 35px; height: 35px; border-color: rgba(255,255,255,.34); color: rgba(255,255,255,.94); }
+.site-header.scrolled .header-social .footer-social-link { border-color: rgba(30,45,33,.2); color: var(--green-800); }
+.site-header.scrolled .header-social a:hover { color: var(--green-950); }
+.policy-body { min-height: 100vh; background: var(--paper); }
+.policy-header { display: flex; height: 96px; align-items: center; justify-content: space-between; }
+.policy-header .brand-logo { width: 78px; height: 74px; filter: none; }
+.policy-back-link, .policy-contact-link { display: inline-flex; align-items: center; gap: 10px; color: var(--green-800); font-size: .86rem; font-weight: 750; }
+.policy-page { min-height: calc(100vh - 166px); padding-top: 36px; padding-bottom: 70px; }
+.policy-document { max-width: 820px; margin-inline: auto; padding: clamp(30px, 6vw, 68px); border: 1px solid rgba(30,45,33,.1); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); }
+.policy-document h1 { margin-bottom: 20px; font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: .98; letter-spacing: -.045em; }
+.policy-document > p:not(.eyebrow) { max-width: 620px; margin-bottom: 28px; color: var(--muted); font-size: 1.05rem; }
+.policy-updated { margin: 0 0 28px; color: var(--muted); font-size: .84rem; }
+.policy-section + .policy-section { margin-top: 27px; }
+.policy-section h2 { margin: 0 0 8px; color: var(--green-950); font-family: inherit; font-size: 1rem; font-weight: 800; letter-spacing: 0; line-height: 1.35; }
+.policy-section p { margin: 0; color: var(--muted); font-size: .98rem; }
+.policy-section ul { display: grid; gap: 8px; margin: 8px 0 0; padding-left: 22px; color: var(--muted); font-size: .98rem; }
+.policy-section li { padding-left: 3px; }
+.policy-important { margin-top: 10px !important; padding: 14px 16px; border-left: 3px solid var(--green-700); border-radius: 0 8px 8px 0; background: var(--cream); color: var(--green-950) !important; font-size: .88rem !important; font-weight: 750; line-height: 1.55; }
+.policy-footer { display: flex; justify-content: space-between; padding: 17px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+.policy-footer p { margin: 0; }
+.policy-footer a { color: var(--green-800); font-weight: 700; }
+
+@media (max-width: 820px) {
+  .header-brand-group { gap: 6px; }
+  .header-social { gap: 5px; }
+  .header-social .footer-social-link { width: 30px; height: 30px; }
+  .header-social svg { width: 17px; height: 17px; }
+  .policy-header { height: 82px; }
+  .policy-header .brand-logo { width: 68px; height: 64px; }
+  .policy-page { min-height: calc(100vh - 146px); padding-top: 24px; }
+  .policy-document { border-radius: 14px; }
+  .policy-footer { gap: 12px; }
 }
