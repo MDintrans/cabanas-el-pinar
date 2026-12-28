@@ -250,6 +250,8 @@ h3 { font-size: 1.35rem; line-height: 1.25; }
 .form-errors { position: relative; z-index: 1; padding: 10px 12px; border: 1px solid rgba(165,57,47,.28); border-radius: 8px; background: #fff7f5; color: #96362e; font-size: .78rem; }
 .consent { position: relative; z-index: 1; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid rgba(31,55,37,.1); border-radius: 8px; background: rgba(255,255,255,.35); color: var(--muted); font-size: .72rem; }
 .consent input { margin-top: 4px; accent-color: var(--green-700); }
+.consent a { color: var(--green-700); font-weight: 750; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.consent a:hover { color: var(--green-950); }
 .booking-form .button-block { position: relative; z-index: 1; min-height: 50px; justify-content: space-between; border-radius: 8px; box-shadow: 0 10px 25px rgba(47,109,31,.18); }
 .form-submit-arrow { font-size: 1.05rem; }
 .form-note { position: relative; z-index: 1; margin: -2px 0 0; color: var(--muted); font-size: .68rem; text-align: center; }
