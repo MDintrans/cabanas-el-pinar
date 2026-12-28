@@ -242,12 +242,18 @@ if (checkin && checkout) {
   const today = new Date();
   const timezoneOffset = today.getTimezoneOffset() * 60000;
   const todayLocal = new Date(today.getTime() - timezoneOffset).toISOString().split('T')[0];
+  const nextDay = (value) => {
+    const [year, month, day] = value.split('-').map(Number);
+    const next = new Date(year, month - 1, day + 1);
+    return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+  };
+  const updateCheckoutMin = () => {
+    checkout.min = nextDay(checkin.value || todayLocal);
+    if (checkout.value && checkout.value < checkout.min) checkout.value = '';
+  };
   checkin.min = todayLocal;
-  checkout.min = checkin.value || todayLocal;
-  checkin.addEventListener('change', () => {
-    checkout.min = checkin.value || todayLocal;
-    if (checkout.value && checkout.value <= checkin.value) checkout.value = '';
-  });
+  updateCheckoutMin();
+  checkin.addEventListener('change', updateCheckoutMin);
 }
 
 const planSelect = document.querySelector('#id_plan');
@@ -333,7 +339,7 @@ if (bookingForm) {
       data.get('message') ? `Mensaje: ${data.get('message')}` : null,
       '',
       '¿Me pueden confirmar tarifa y disponibilidad?'
-    ].filter(Boolean);
+    ].filter((line) => line !== null);
     const note = document.querySelector('[data-form-note]');
     if (note) note.textContent = 'Abriendo WhatsApp con tu solicitud…';
     window.open(`https://wa.me/56986226060?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
